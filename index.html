@@ -83,7 +83,7 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 </style>
 <link rel="stylesheet" href="wind.css?v=4">
 <div id="windPanel">
-<button id="wind" aria-pressed="false" aria-controls="windLegend">Wind comfort</button>
+<button id="wind" aria-pressed="true" aria-controls="windLegend">Wind comfort</button>
 <button id="clay" aria-pressed="true" title="Toggle matte clay and daylight colors">Clay</button>
 <button id="cutaway" aria-pressed="false" hidden title="See beneath buildings and canopies">Cutaway</button>
 <details id="windLegend" hidden open>
@@ -96,8 +96,8 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 <div><i style="--color:#ff463b"></i>E · Unacceptable<span>&gt;20%</span></div>
 <a href="nen8100.png" target="_blank" rel="noopener">Open original chart ↗</a>
 </details></div>
-<div id="pins"></div>
-<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="true">Hide pins</button></section>
+<div id="pins" hidden></div>
+<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="false">Show pins</button></section>
 <div id="pad" role="group" aria-label="Walking controls"><button data-move="forward" aria-label="Walk forward">↑</button><button data-move="left" aria-label="Step left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Step right">→</button></div>
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
 <form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea>
@@ -109,4 +109,4 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in"></button><button id="minus" aria-label="Zoom out" title="Zoom out"></button><button id="reset" aria-label="Reset view" title="Reset view"></button><button id="full" aria-label="Fullscreen" title="Fullscreen"></button></aside>
 <nav aria-label="Camera views"><button id="overview" aria-pressed="true">Overview</button><button id="skyline">Skyline</button><button id="plan">Plan</button><button id="district">District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=clay1" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=comfort1" defer></script></html>
