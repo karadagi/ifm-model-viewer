@@ -1,33 +1,88 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href=data:,><title>IFM · Istanbul Financial Center</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e2ebef;color:#172f37;font:14px Arial,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}header,nav,aside,#tips,#loading{position:fixed;z-index:1}header,nav,aside{display:flex;align-items:center;background:#fffffff5;border-radius:14px;box-shadow:0 4px 24px #18334124;padding:6px;gap:3px}header{top:22px;left:22px;padding:13px 18px;gap:15px}strong{font-size:24px;letter-spacing:-1px;color:#096760}h1{font-size:15px;margin:0;border-left:1px solid #ccd6d7;padding-left:15px}small{display:block;font:10px Arial;letter-spacing:1.8px;margin-top:4px;color:#53686f}nav,#tips,#loading{left:50%;transform:translateX(-50%);white-space:nowrap}nav{bottom:48px}button{border:0;background:transparent;color:inherit;font:600 13px Arial;padding:13px 16px;border-radius:9px;cursor:pointer}button:hover{background:#e7efee}button[aria-pressed=true]{background:#096760;color:white}aside{right:22px;top:22px;flex-direction:column}aside button{font:22px Arial;width:42px;height:42px;padding:0}#tips{bottom:14px;color:white;background:#10292ec9;border-radius:18px;padding:6px 13px;font-size:12px}#loading{top:48%;background:white;padding:14px 20px;border-radius:12px}
-@media(max-width:650px){header{top:10px;left:10px;padding:10px;gap:9px}h1{font-size:13px;padding-left:9px}aside{right:10px;top:85px}button{padding:12px 10px}#tips{font-size:11px}}
-section{position:fixed;top:100px;left:22px;background:white;padding:5px;box-shadow:0 4px 24px #18334124;border-radius:13px;z-index:2}
-#add,#save,#locate{background:#096760;color:white}#add[aria-pressed=true]{background:#973d1d}
+*{box-sizing:border-box}
+:root{--ink:#112f3d;--gold:#ffd196;--teal:#006d69;--line:#dbe3e6;--shadow:0 5px 24px #152f4121,0 1px 4px #18334115;--edge:24px;--glass:#fffffff5}
+body{margin:0;background:#dce8ed;color:var(--ink);font:16px "Segoe UI",Arial,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,nav,aside,section,#light,#tips,#loading{position:fixed;z-index:2}
+header,nav,aside,section,#light{display:flex;align-items:center;background:var(--glass);border-radius:16px;box-shadow:var(--shadow);padding:6px;gap:3px}
+header,nav{background:#102937f5;color:white;border:1px solid #ffffff28}
+header{top:var(--edge);left:var(--edge);padding:12px 17px;gap:12px;pointer-events:none}
+header svg{width:32px;height:36px;fill:var(--gold)}
+h1{font-size:16px;font-weight:600;letter-spacing:-.25px;margin:0}
+small{display:block;font-size:10px;letter-spacing:2px;margin-top:3px;color:#b9ced6;font-weight:600}
+section{top:var(--edge);right:var(--edge)}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:11px 13px;min-height:42px;border-radius:11px;cursor:pointer;transition:background-color .18s,color .18s,box-shadow .18s}
+button[hidden],[hidden]{display:none!important}
+.icon:before{content:"";width:18px;height:18px;background:currentColor;mask:var(--icon) center / contain no-repeat;flex-shrink:0}
+button:hover{background:#e8f0f2}button:focus-visible,a:focus-visible{outline:3px solid #28a39f;outline-offset:2px}
+button:disabled{opacity:.58;cursor:wait}
+#add,#save,#locate,button[aria-pressed=true]{background:var(--teal);color:white}
+#add:hover,#save:hover,#locate:hover{background:#085451}
+#add[aria-pressed=true]{background:#824226}
+#light{top:calc(var(--edge) + 80px);left:var(--edge);padding:4px;border-radius:13px}
+#light button{min-height:36px;font-size:13px;padding:7px 10px}
+#light button[aria-pressed=true]{background:var(--ink);color:white}
+#light .icon:before{width:16px;height:16px}
+nav,#tips,#loading{left:50%;transform:translateX(-50%);white-space:nowrap}
+nav{bottom:48px;gap:4px}
+nav button{padding:12px 18px;color:#e0edf1}
+nav button:hover{background:#ffffff18}nav button[aria-pressed=true]{background:var(--gold);color:#192e36}
+aside{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column}
+aside button{width:42px;height:42px;padding:0}aside .icon:before{width:21px;height:21px}
+#tips{bottom:13px;color:white;background:#102937db;border-radius:18px;padding:5px 14px;font-size:12px;pointer-events:none}
+#loading{top:48%;background:white;padding:14px 20px;border-radius:12px;box-shadow:var(--shadow)}
 #pins{position:fixed;inset:0;pointer-events:none;z-index:1}
-.pin{position:absolute;pointer-events:auto;background:#ad410c;color:white;border:2px solid white;border-radius:50% 50% 50% 4px;transform:translate(-50%,-100%);padding:7px;min-width:34px;height:34px;box-shadow:0 2px 7px #0006}
-.pin:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#ad410c;border-bottom:0}
-.pin{border-radius:20px;transform:translate(-50%,calc(-100% - 4px))}
-dialog{width:min(400px,94vw);border:none;border-radius:18px;padding:22px;color:inherit;font-size:16px;line-height:1.45;max-height:85dvh}
-dialog::backdrop{background:#0c23334a}h2{font-size:20px;margin:0 0 16px}#close{float:right;font-size:22px;padding:0 10px}textarea{width:100%;font:inherit;padding:10px;border:1px solid #9db3b4;border-radius:8px;resize:vertical;margin:8px 0}
-#message,#items button{white-space:pre-wrap;overflow-wrap:anywhere}#items button{width:100%;text-align:left;font:16px Arial;border-bottom:1px solid #dde5e5}#remove,#error{color:#a32e13}#date,label{font-size:14px;color:#52686b}#error:empty{display:none}
-@media(max-width:650px){section{left:10px;top:82px}}
-section{display:flex;gap:4px}#walk{background:#183c45;color:white}#walk[aria-pressed=true]{background:#096760}
-#spot,#pad,.walking nav,.picking #add,.picking #list,.walking:has(#add[aria-pressed=true]) #spot{display:none}
-.walking #spot{display:inline-block}
-.walking #pad{position:fixed;bottom:52px;left:24px;display:grid;grid-template-columns:repeat(3,48px);gap:5px;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
-#pad button{font-size:22px;background:#fffffff5;box-shadow:0 2px 12px #10292e3d;height:48px;padding:0;touch-action:none;-webkit-touch-callout:none}
-#pad button.held{color:white;background:#096760}
-#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
-#password,#editPassword,#noteUrl{display:block;width:100%;font-size:16px;padding:10px;border:1px solid #9db3b4;border-radius:8px;margin:8px 0 16px}
+.pin{position:absolute;pointer-events:auto;background:#a23d24;color:white;border:2px solid white;padding:5px;min-width:30px;min-height:30px;height:30px;box-shadow:0 2px 7px #0005;border-radius:18px;z-index:1;transform:translate(-50%,-50%);font:700 12px Arial}
+#pins i{position:absolute;height:2px;background:white;box-shadow:0 1px 3px #10293780;transform-origin:0 50%}
+#pins i:before{content:'';position:absolute;left:-3px;top:-2px;width:5px;height:5px;background:#a23d24;border:1px solid white;border-radius:50%}
+.pin:hover,.pin:focus-visible{background:#172f37;z-index:4}
+dialog{width:min(430px,94vw);border:0;border-radius:20px;padding:24px;box-shadow:0 24px 90px #00112055;color:inherit;line-height:1.45;max-height:85dvh}
+dialog::backdrop{background:#0b263b60;backdrop-filter:blur(3px)}
+h2{font-size:21px;letter-spacing:-.4px;margin:0 0 18px}#close{float:right;font-size:23px;min-height:32px;padding:0 9px;background:#eef3f4}
+textarea,input{display:block;width:100%;font:inherit;padding:11px;border:1px solid #aabdc3;border-radius:10px;resize:vertical;margin:7px 0 15px}
+input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
+#message,#items button{white-space:pre-wrap;overflow-wrap:anywhere}
+#items button{width:100%;text-align:left;justify-content:flex-start;font-weight:400;border-bottom:1px solid var(--line);font-size:16px;padding:13px 8px}
+#remove,#error{color:#a32e13}#date,label{font-size:14px;color:#52686b}#error:empty{display:none}
 #link{color:#086660;overflow-wrap:anywhere;text-underline-offset:3px}#linkHint{font-size:13px;color:#52686b;margin:4px 0}
 #confirm{background:#a32e13;color:white}
-@media(max-width:650px){.walking section{display:grid;grid-template-columns:auto auto}.walking #pad{left:12px;bottom:46px}}
-@media(max-height:480px){.walking #pad{bottom:8px;left:10px}.walking #tips{display:none}section{top:79px;left:10px}header{top:8px;left:10px}}
+#spot,#pad,.walking nav,.picking #add,.picking #list,.picking #togglePins,.walking:has(#add[aria-pressed=true]) #spot{display:none}
+.walking #spot{display:inline-flex}
+.walking #pad{position:fixed;bottom:52px;left:var(--edge);display:grid;grid-template-columns:repeat(3,48px);gap:5px;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button{font-size:22px;background:var(--glass);box-shadow:var(--shadow);height:48px;padding:0;touch-action:none;-webkit-touch-callout:none}
+#pad button.held{color:white;background:var(--teal)}
+#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+@media(max-width:960px){
+ :root{--edge:14px}section button{font-size:13px;padding:10px;gap:5px}
+ .walking section{max-width:415px;flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:800px){
+ :root{--edge:10px}header{padding:9px 12px;gap:8px;border-radius:13px}header svg{width:22px;height:28px}h1{font-size:14px}small{font-size:9px;letter-spacing:1.6px}
+ section,.walking section{top:69px;left:var(--edge);right:auto;max-width:calc(100vw - 20px);flex-wrap:wrap;gap:2px;padding:4px}
+ section button{padding:8px 9px;min-height:38px;font-size:13px;gap:5px}
+ #light{top:123px}#light button{font-size:12px;min-height:32px;padding:5px 8px}
+ .walking #light{display:none}
+ #tips{font-size:11px}aside{top:auto;transform:none;bottom:116px;padding:4px;gap:1px}
+ aside button{width:36px;height:36px;min-height:36px}
+ nav{gap:1px;padding:4px;bottom:45px}nav button{flex-direction:column;gap:4px;min-width:75px;font-size:12px;padding:8px 7px}
+ .walking #pad{bottom:46px}
+}
+@media(max-width:435px){#togglePins:before,#list:before{display:none}section button{padding:8px 7px;font-size:12px}}
+@media(max-width:365px){section button{padding:7px 6px;font-size:11px}section button:before{display:none}nav button{min-width:68px}}
+@media(max-height:490px){
+ :root{--edge:8px}header{display:none}section,.walking section{left:auto;top:8px;right:8px;flex-wrap:wrap;max-width:70vw}#light{top:8px}#light button{font-size:0;gap:0}
+ aside{right:8px;top:52%;bottom:auto;transform:translateY(-50%);padding:3px}aside button{width:32px;height:32px;min-height:32px}
+ #tips{display:none}nav{bottom:8px}nav button{flex-direction:row;min-width:0;padding:8px;min-height:34px}
+ .walking #pad{bottom:8px;left:10px}
+}
+
+@media(max-width:650px){.walking section{display:grid;grid-template-columns:repeat(3,auto)}.walking #spot{grid-column:span 2}.walking #walk,.walking #spot{background:#153544;color:white}}
+
 </style>
-<div id="pins"></div>
-<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">+ Add note</button><button id="list">Notes</button></section>
+<div id="pins" hidden></div>
+<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="false">Show pins</button></section>
 <div id="pad" role="group" aria-label="Walking controls"><button data-move="forward" aria-label="Walk forward">↑</button><button data-move="left" aria-label="Step left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Step right">→</button></div>
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
 <form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea>
@@ -35,8 +90,9 @@ section{display:flex;gap:4px}#walk{background:#183c45;color:white}#walk[aria-pre
 <label>Notes password<input type="password" id="editPassword" required autocomplete="off" maxlength="128"></label><button id="save">Post public note</button></form>
 <form id="deletion" hidden><label for="password">Enter the deletion password to permanently remove this note for everyone.</label><input type="password" id="password" required autocomplete="off" maxlength="128"><button id="confirm">Delete permanently</button></form>
 <div id="details"><p id="message"></p><div id="attachment" hidden><a id="link" target="_blank" rel="noopener noreferrer nofollow ugc" aria-describedby="linkHint"></a><p id="linkHint">Opens in a new tab</p></div><p id="date"></p><button id="locate">Show location</button><button id="edit" hidden>Edit</button><button id="remove">Delete</button></div><div id="items">Loading…</div><p id="error" role="alert"></p></dialog>
-<header><strong>IFM</strong><h1>Istanbul Financial Center<small>3D SITE MODEL</small></h1></header>
-<aside><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button></aside>
-<nav><button aria-pressed="true">Overview</button><button>Skyline</button><button>Plan</button><button>District</button></nav>
+<header><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M1 37V16l8-5v26zm12 0V6l9-6v37zm13 0V10l9 6v21z"/></svg><h1>Istanbul Financial Center<small>IFM &nbsp; / &nbsp; 3D SITE MODEL</small></h1></header>
+<div id="light" role="group" aria-label="Rendering style"><button id="day" data-mode="day" title="Daylight">Day</button><button id="sunset" data-mode="sunset" title="Sunset">Sunset</button><button id="original" data-mode="original" title="Original model colors">Original</button></div>
+<aside><button id="plus" aria-label="Zoom in" title="Zoom in"></button><button id="minus" aria-label="Zoom out" title="Zoom out"></button><button id="reset" aria-label="Reset view" title="Reset view"></button><button id="full" aria-label="Fullscreen" title="Fullscreen"></button></aside>
+<nav aria-label="Camera views"><button id="overview" aria-pressed="true">Overview</button><button id="skyline">Skyline</button><button id="plan">Plan</button><button id="district">District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=protected1" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=studio1" defer></script></html>
