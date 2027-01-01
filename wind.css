@@ -1,0 +1,15 @@
+#windPanel{position:fixed;z-index:2;top:calc(var(--edge) + 78px);left:var(--edge);max-width:calc(100vw - 78px)}
+#wind,#windLegend{box-shadow:var(--shadow);border-radius:13px;background:var(--glass)}
+#wind[aria-pressed=true]{background:#096760;color:white}
+#wind:after{content:"Off";border-radius:6px;background:#e4ecee;font-size:12px;padding:3px 6px}
+#wind[aria-pressed=true]:after{content:"On";background:#ffffff30}
+#windLegend{width:230px;max-width:100%;padding:12px 14px;margin-top:7px;max-height:calc(100dvh - 285px);overflow:auto;font-size:13px}
+#windLegend summary{cursor:pointer;font-weight:650}
+#windLegend div{display:flex;align-items:center;gap:6px;margin:7px 0}
+#windLegend i{width:13px;height:13px;border-radius:3px;background:var(--color);border:1px solid #0001}
+#windLegend span{margin-left:auto;font-variant-numeric:tabular-nums}
+#windLegend p{font-size:12px;margin:8px 0;color:#49636c}
+#windLegend a{color:#006560;text-underline-offset:3px}
+@media(max-width:800px){#windPanel{top:122px}#wind{min-height:36px;padding:6px 10px;font-size:13px}#windLegend{font-size:12px;padding:9px 10px;width:210px;max-height:calc(100dvh - 290px)}.walking #windPanel{top:165px}.walking #windLegend{max-height:calc(100dvh - 380px)}}
+@media(max-height:490px){#windPanel,.walking #windPanel{top:8px;left:6px}#wind{font-size:12px;padding:6px;gap:4px}#wind:before{display:none}#windLegend,.walking #windLegend{max-height:calc(100dvh - 120px);width:205px;padding:8px}}
+@media(max-height:490px) and (max-width:650px){#windPanel,.walking #windPanel{top:60px}#windLegend,.walking #windLegend{max-height:calc(100dvh - 170px)}}

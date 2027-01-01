@@ -81,6 +81,19 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 @media(max-width:650px){.walking section{display:grid;grid-template-columns:repeat(3,auto)}.walking #spot{grid-column:span 2}.walking #walk,.walking #spot{background:#153544;color:white}}
 
 </style>
+<link rel="stylesheet" href="wind.css">
+<div id="windPanel">
+<button id="wind" aria-pressed="false" aria-controls="windLegend">Wind comfort</button>
+<details id="windLegend" hidden open>
+<summary>NEN 8100 · Wind comfort</summary>
+<p>Pedestrian level · 2 m grid<br>Exceedance probability</p>
+<div><i style="--color:#b1f6dd"></i>A · Long sitting<span>≤2.5%</span></div>
+<div><i style="--color:#50dba3"></i>B · Short sitting<span>2.5–5%</span></div>
+<div><i style="--color:#ffd628"></i>C · Strolling<span>5–10%</span></div>
+<div><i style="--color:#ffac01"></i>D · Fast walking<span>10–20%</span></div>
+<div><i style="--color:#ff463b"></i>E · Unacceptable<span>&gt;20%</span></div>
+<a href="nen8100.png" target="_blank" rel="noopener">Open original chart ↗</a>
+</details></div>
 <div id="pins"></div>
 <section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="true">Hide pins</button></section>
 <div id="pad" role="group" aria-label="Walking controls"><button data-move="forward" aria-label="Walk forward">↑</button><button data-move="left" aria-label="Step left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Step right">→</button></div>
@@ -94,4 +107,4 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in"></button><button id="minus" aria-label="Zoom out" title="Zoom out"></button><button id="reset" aria-label="Reset view" title="Reset view"></button><button id="full" aria-label="Fullscreen" title="Fullscreen"></button></aside>
 <nav aria-label="Camera views"><button id="overview" aria-pressed="true">Overview</button><button id="skyline">Skyline</button><button id="plan">Plan</button><button id="district">District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=dayonly1" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=wind1" defer></script></html>
