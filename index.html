@@ -81,8 +81,8 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 @media(max-width:650px){.walking section{display:grid;grid-template-columns:repeat(3,auto)}.walking #spot{grid-column:span 2}.walking #walk,.walking #spot{background:#153544;color:white}}
 
 </style>
-<div id="pins" hidden></div>
-<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="false">Show pins</button></section>
+<div id="pins"></div>
+<section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="true">Hide pins</button></section>
 <div id="pad" role="group" aria-label="Walking controls"><button data-move="forward" aria-label="Walk forward">↑</button><button data-move="left" aria-label="Step left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Step right">→</button></div>
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
 <form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea>
