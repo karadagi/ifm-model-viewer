@@ -81,10 +81,10 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 @media(max-width:650px){.walking section{display:grid;grid-template-columns:repeat(3,auto)}.walking #spot{grid-column:span 2}.walking #walk,.walking #spot{background:#153544;color:white}}
 
 </style>
-<link rel="stylesheet" href="wind.css?v=3">
+<link rel="stylesheet" href="wind.css?v=4">
 <div id="windPanel">
 <button id="wind" aria-pressed="false" aria-controls="windLegend">Wind comfort</button>
-<button id="mono" aria-pressed="false" title="Toggle black and white model">Monochrome</button>
+<button id="clay" aria-pressed="true" title="Toggle matte clay and daylight colors">Clay</button>
 <button id="cutaway" aria-pressed="false" hidden title="See beneath buildings and canopies">Cutaway</button>
 <details id="windLegend" hidden open>
 <summary>NEN 8100 · Wind comfort</summary>
@@ -109,4 +109,4 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in"></button><button id="minus" aria-label="Zoom out" title="Zoom out"></button><button id="reset" aria-label="Reset view" title="Reset view"></button><button id="full" aria-label="Fullscreen" title="Fullscreen"></button></aside>
 <nav aria-label="Camera views"><button id="overview" aria-pressed="true">Overview</button><button id="skyline">Skyline</button><button id="plan">Plan</button><button id="district">District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=mono1" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=clay1" defer></script></html>
