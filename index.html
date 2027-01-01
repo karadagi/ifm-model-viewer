@@ -21,7 +21,7 @@ section{display:flex;gap:4px}#walk{background:#183c45;color:white}#walk[aria-pre
 #pad button.held{color:white;background:#096760}
 #pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
 #password,#editPassword,#noteUrl{display:block;width:100%;font-size:16px;padding:10px;border:1px solid #9db3b4;border-radius:8px;margin:8px 0 16px}
-#link{color:#086660;overflow-wrap:anywhere;text-underline-offset:3px}#linkHint{font-size:13px;color:#52686b;margin:4px 0}#editPrompt[hidden]{display:none}
+#link{color:#086660;overflow-wrap:anywhere;text-underline-offset:3px}#linkHint{font-size:13px;color:#52686b;margin:4px 0}
 #confirm{background:#a32e13;color:white}
 @media(max-width:650px){.walking section{display:grid;grid-template-columns:auto auto}.walking #pad{left:12px;bottom:46px}}
 @media(max-height:480px){.walking #pad{bottom:8px;left:10px}.walking #tips{display:none}section{top:79px;left:10px}header{top:8px;left:10px}}
@@ -32,11 +32,11 @@ section{display:flex;gap:4px}#walk{background:#183c45;color:white}#walk[aria-pre
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
 <form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea>
 <label for="noteUrl">Link (optional)</label><input id="noteUrl" type="url" placeholder="https://example.com" maxlength="2048" autocapitalize="off" spellcheck="false">
-<label id="editPrompt" hidden>Edit password<input type="password" id="editPassword" required disabled autocomplete="off" maxlength="128"></label><button id="save">Post public note</button></form>
+<label>Notes password<input type="password" id="editPassword" required autocomplete="off" maxlength="128"></label><button id="save">Post public note</button></form>
 <form id="deletion" hidden><label for="password">Enter the deletion password to permanently remove this note for everyone.</label><input type="password" id="password" required autocomplete="off" maxlength="128"><button id="confirm">Delete permanently</button></form>
 <div id="details"><p id="message"></p><div id="attachment" hidden><a id="link" target="_blank" rel="noopener noreferrer nofollow ugc" aria-describedby="linkHint"></a><p id="linkHint">Opens in a new tab</p></div><p id="date"></p><button id="locate">Show location</button><button id="edit" hidden>Edit</button><button id="remove">Delete</button></div><div id="items">Loading…</div><p id="error" role="alert"></p></dialog>
 <header><strong>IFM</strong><h1>Istanbul Financial Center<small>3D SITE MODEL</small></h1></header>
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button></aside>
 <nav><button aria-pressed="true">Overview</button><button>Skyline</button><button>Plan</button><button>District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=order1" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=protected1" defer></script></html>
