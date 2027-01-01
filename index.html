@@ -3,9 +3,24 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e2ebef;color:#172f37;font:14px Arial,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}header,nav,aside,#tips,#loading{position:fixed;z-index:1}header,nav,aside{display:flex;align-items:center;background:#fffffff5;border-radius:14px;box-shadow:0 4px 24px #18334124;padding:6px;gap:3px}header{top:22px;left:22px;padding:13px 18px;gap:15px}strong{font-size:24px;letter-spacing:-1px;color:#096760}h1{font-size:15px;margin:0;border-left:1px solid #ccd6d7;padding-left:15px}small{display:block;font:10px Arial;letter-spacing:1.8px;margin-top:4px;color:#53686f}nav,#tips,#loading{left:50%;transform:translateX(-50%);white-space:nowrap}nav{bottom:48px}button{border:0;background:transparent;color:inherit;font:600 13px Arial;padding:13px 16px;border-radius:9px;cursor:pointer}button:hover{background:#e7efee}button[aria-pressed=true]{background:#096760;color:white}aside{right:22px;top:22px;flex-direction:column}aside button{font:22px Arial;width:42px;height:42px;padding:0}#tips{bottom:14px;color:white;background:#10292ec9;border-radius:18px;padding:6px 13px;font-size:12px}#loading{top:48%;background:white;padding:14px 20px;border-radius:12px}
 @media(max-width:650px){header{top:10px;left:10px;padding:10px;gap:9px}h1{font-size:13px;padding-left:9px}aside{right:10px;top:85px}button{padding:12px 10px}#tips{font-size:11px}}
+section{position:fixed;top:100px;left:22px;background:white;padding:5px;box-shadow:0 4px 24px #18334124;border-radius:13px;z-index:2}
+#add,#save,#locate{background:#096760;color:white}#add[aria-pressed=true]{background:#973d1d}
+#pins{position:fixed;inset:0;pointer-events:none;z-index:1}
+.pin{position:absolute;pointer-events:auto;background:#ad410c;color:white;border:2px solid white;border-radius:50% 50% 50% 4px;transform:translate(-50%,-100%);padding:7px;min-width:34px;height:34px;box-shadow:0 2px 7px #0006}
+.pin:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#ad410c;border-bottom:0}
+.pin{border-radius:20px;transform:translate(-50%,calc(-100% - 4px))}
+dialog{width:min(400px,94vw);border:none;border-radius:18px;padding:22px;color:inherit;font-size:16px;line-height:1.45;max-height:85dvh}
+dialog::backdrop{background:#0c23334a}h2{font-size:20px;margin:0 0 16px}#close{float:right;font-size:22px;padding:0 10px}textarea{width:100%;font:inherit;padding:10px;border:1px solid #9db3b4;border-radius:8px;resize:vertical;margin:8px 0}
+#message,#items button{white-space:pre-wrap;overflow-wrap:anywhere}#items button{width:100%;text-align:left;font:16px Arial;border-bottom:1px solid #dde5e5}#remove,#error{color:#a32e13}#date,label{font-size:14px;color:#52686b}#error:empty{display:none}
+@media(max-width:650px){section{left:10px;top:82px}}
 </style>
+<div id="pins"></div>
+<section><button id="add" aria-pressed="false">+ Add note</button><button id="list">Notes</button></section>
+<dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
+<form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea><button id="save">Post public note</button></form>
+<div id="details"><p id="message"></p><p id="date"></p><button id="locate">Show location</button><button id="remove">Delete my note</button></div><div id="items">Loading…</div><p id="error" role="alert"></p></dialog>
 <header><strong>IFM</strong><h1>Istanbul Financial Center<small>3D SITE MODEL</small></h1></header>
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button></aside>
 <nav><button aria-pressed="true">Overview</button><button>Skyline</button><button>Plan</button><button>District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=notes1" defer></script></html>
