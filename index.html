@@ -48,6 +48,12 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 #remove,#error{color:#a32e13}#date,label{font-size:14px;color:#52686b}#error:empty{display:none}
 #link{color:#086660;overflow-wrap:anywhere;text-underline-offset:3px}#linkHint{font-size:13px;color:#52686b;margin:4px 0}
 #confirm{background:#a32e13;color:white}
+.pin.confirmed,#pins i.confirmed:before,#statusAction,#applyStatus{background:#087744;color:white}
+.pin.confirmed:hover{background:#04532f}
+#items button.confirmed,#confirmedBadge{color:#086338;background:#e1f6e9}
+#confirmedBadge{display:inline-block;border-radius:8px;font-weight:600;padding:5px 10px}
+#details button{margin:3px 0;padding:9px 11px}
+#statusText{overflow-wrap:anywhere;white-space:pre-wrap}
 #spot,#pad,.walking nav,.picking #add,.picking #list,.picking #togglePins,.walking:has(#add[aria-pressed=true]) #spot{display:none}
 .walking #spot{display:inline-flex}
 .walking #pad{position:fixed;bottom:52px;left:var(--edge);display:grid;grid-template-columns:repeat(3,48px);gap:5px;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -100,13 +106,14 @@ input:focus,textarea:focus{outline:2px solid #178881;outline-offset:1px}
 <section><button id="walk" aria-pressed="false">Walk</button><button id="spot">Choose spot</button><button id="add" aria-pressed="false">Add note</button><button id="list">Notes</button><button id="togglePins" aria-pressed="false">Show pins</button></section>
 <div id="pad" role="group" aria-label="Walking controls"><button data-move="forward" aria-label="Walk forward">↑</button><button data-move="left" aria-label="Step left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Step right">→</button></div>
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2>
-<form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="500" placeholder="What should others know about this spot?"></textarea>
+<form id="compose"><label for="note">Anyone with the link can read your note.</label><textarea id="note" rows="4" required maxlength="498" placeholder="What should others know about this spot?"></textarea>
 <label for="noteUrl">Link (optional)</label><input id="noteUrl" type="url" placeholder="https://example.com" maxlength="2048" autocapitalize="off" spellcheck="false">
 <label>Notes password<input type="password" id="editPassword" required autocomplete="off" maxlength="128"></label><button id="save">Post public note</button></form>
 <form id="deletion" hidden><label for="password">Enter the deletion password to permanently remove this note for everyone.</label><input type="password" id="password" required autocomplete="off" maxlength="128"><button id="confirm">Delete permanently</button></form>
-<div id="details"><p id="message"></p><div id="attachment" hidden><a id="link" target="_blank" rel="noopener noreferrer nofollow ugc" aria-describedby="linkHint"></a><p id="linkHint">Opens in a new tab</p></div><p id="date"></p><button id="locate">Show location</button><button id="edit" hidden>Edit</button><button id="remove">Delete</button></div><div id="items">Loading…</div><p id="error" role="alert"></p></dialog>
+<form id="statusForm" hidden><p id="statusText"></p><label for="statusPassword">Re-enter the notes password</label><input type="password" id="statusPassword" required autocomplete="off" maxlength="128"><button id="applyStatus">Confirm note</button></form>
+<div id="details"><span id="confirmedBadge" hidden>✓ Confirmed</span><p id="message"></p><div id="attachment" hidden><a id="link" target="_blank" rel="noopener noreferrer nofollow ugc" aria-describedby="linkHint"></a><p id="linkHint">Opens in a new tab</p></div><p id="date"></p><button id="statusAction">Confirm note</button><button id="locate">Show location</button><button id="edit" hidden>Edit</button><button id="remove">Delete</button></div><div id="items">Loading…</div><p id="error" role="alert"></p></dialog>
 <header><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M1 37V16l8-5v26zm12 0V6l9-6v37zm13 0V10l9 6v21z"/></svg><h1>Istanbul Financial Center<small>IFM &nbsp; / &nbsp; 3D SITE MODEL</small></h1></header>
 <aside><button id="plus" aria-label="Zoom in" title="Zoom in"></button><button id="minus" aria-label="Zoom out" title="Zoom out"></button><button id="reset" aria-label="Reset view" title="Reset view"></button><button id="full" aria-label="Fullscreen" title="Fullscreen"></button></aside>
 <nav aria-label="Camera views"><button id="overview" aria-pressed="true">Overview</button><button id="skyline">Skyline</button><button id="plan">Plan</button><button id="district">District</button></nav>
 <div id="tips">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
-<div id="loading" role="status">Loading model…</div><script src="app.js?v=cutaway2" defer></script></html>
+<div id="loading" role="status">Loading model…</div><script src="app.js?v=confirm1" defer></script></html>
